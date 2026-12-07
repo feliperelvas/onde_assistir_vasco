@@ -20,7 +20,7 @@ AVISO_CATEGORIA = (
 def _ficha(jogo: Jogo, com_data: bool = True) -> list[str]:
     linhas = [
         f"⚽ <b>{escape(jogo.confronto)}</b>",
-        f"🏆 {escape(jogo.competicao)} — {escape(jogo.etapa)}",
+        f"🏆 {escape(jogo.competicao_e_etapa)}",
     ]
     if com_data:
         linhas.append(f"🕐 {escape(jogo.data_hora_curta)}")
@@ -41,7 +41,7 @@ def bloco_evento(evento: Evento) -> str:
             [
                 "❌ <b>Jogo saiu do calendário</b>",
                 f"⚽ <b>{escape(jogo.confronto)}</b>",
-                f"🏆 {escape(jogo.competicao)} — {escape(jogo.etapa)}",
+                f"🏆 {escape(jogo.competicao_e_etapa)}",
                 f"🕐 estava marcado para {escape(jogo.data_hora_curta)}",
             ]
         )
@@ -50,7 +50,7 @@ def bloco_evento(evento: Evento) -> str:
         jogo = evento.depois
         linhas = [
             f"🔔 <b>{escape(jogo.confronto)}</b>",
-            f"🏆 {escape(jogo.competicao)} — {escape(jogo.etapa)}",
+            f"🏆 {escape(jogo.competicao_e_etapa)}",
         ]
         for mudanca in evento.mudancas:
             de = escape(mudanca.de) or "—"
@@ -102,7 +102,7 @@ def mensagem_lembrete(jogos: list[Jogo]) -> str:
     for jogo in jogos:
         linhas = [
             f"⚽ <b>{escape(jogo.confronto)}</b>",
-            f"🏆 {escape(jogo.competicao)} — {escape(jogo.etapa)}",
+            f"🏆 {escape(jogo.competicao_e_etapa)}",
             f"🕐 {escape(jogo.hora)} (horário de Brasília)" if jogo.hora else "🕐 horário a definir",
             f"🏟 {escape(jogo.local_formatado)}",
             f"📺 {escape(jogo.onde_assistir)}",
@@ -138,7 +138,7 @@ def mensagens_resumo_semanal(jogos: list[Jogo], segunda: date, domingo: date) ->
 
 # O que cada fonte opcional alimenta: (artigo + fonte, competição na frase).
 FONTES = {
-    "FotMob": ("o FotMob", "a Sul-Americana"),
+    "API Ninjas": ("a API Ninjas", "a Sul-Americana"),
     "FERJ": ("a FERJ", "o Carioca"),
 }
 

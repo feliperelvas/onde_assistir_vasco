@@ -4,9 +4,10 @@ Bot de Telegram que avisa **onde assistir os jogos do time profissional do Vasco
 Brasileiro, na Copa do Brasil, na Copa Sul-Americana e no Campeonato Carioca. Roda sozinho e de
 graça no GitHub Actions: sem servidor e sem banco de dados.
 
-O Carioca vem da tabela oficial da FERJ. Enquanto ela é preliminar, o jogo aparece com os dois
-dias possíveis ("13 ou 14/01, horário a definir"), e o bot avisa quando a data, o horário e a
-transmissão forem definidos.
+Os jogos da Sul-Americana trazem data, horário, fase e estádio, mas ainda sem a transmissão
+("Não informado"). O Carioca vem da tabela oficial da FERJ. Enquanto ela é preliminar, o jogo
+aparece com os dois dias possíveis ("13 ou 14/01, horário a definir"), e o bot avisa quando a
+data, o horário e a transmissão forem definidos.
 
 ## O que o bot faz
 
@@ -67,6 +68,7 @@ No resto do tempo, fica calado. Só entram jogos do time profissional masculino.
    |---|---|
    | `TELEGRAM_BOT_TOKEN` | o token do passo 2 |
    | `TELEGRAM_CHAT_ID` | o id do passo 4 |
+   | `APININJAS_KEY` | chave grátis da [API Ninjas](https://api-ninjas.com), para a Sul-Americana |
 
 6. **Teste**: em **Actions → Onde assistir o Vasco → Run workflow**, escolha `testar` e desmarque
    `dry_run`. Deve chegar uma mensagem de confirmação no Telegram.
@@ -86,8 +88,8 @@ python -m vascotv semana --dry-run     # mostra os jogos desta semana
 pytest
 ```
 
-Com `--dry-run` nada é enviado nem gravado. Para enviar de verdade, exporte `TELEGRAM_BOT_TOKEN`
-e `TELEGRAM_CHAT_ID` e rode sem a flag.
+Com `--dry-run` nada é enviado nem gravado. Para incluir a Sul-Americana, exporte `APININJAS_KEY`.
+Para enviar de verdade, exporte também `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` e rode sem a flag.
 
 ## Privacidade
 

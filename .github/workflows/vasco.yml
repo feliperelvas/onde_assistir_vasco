@@ -77,6 +77,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          APININJAS_KEY: ${{ secrets.APININJAS_KEY }}
           PYTHONPATH: src
         run: python -m vascotv ${{ steps.alvo.outputs.comando }} ${{ steps.alvo.outputs.flags }}
 

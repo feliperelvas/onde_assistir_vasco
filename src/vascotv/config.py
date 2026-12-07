@@ -27,61 +27,66 @@ CAMPEONATOS = {
 #   1008 Copa Verde            1032 Liga de Desenvolvimento
 #   1067 Copa Sul-Sudeste
 
-# Jogos do FotMob não têm categoria; as ligas acompanhadas lá são só de
-# profissionais, então todo jogo de lá recebe esta (ver vascotv.fotmob).
-CATEGORIA_FOTMOB = "fotmob"
+# Jogos da API Ninjas não têm categoria; as ligas acompanhadas lá são só de
+# profissionais, então todo jogo de lá recebe esta (ver vascotv.ninjas).
+CATEGORIA_NINJAS = "ninjas"
 
 # Idem para a tabela da FERJ, que é só da Série A profissional (ver vascotv.ferj).
 CATEGORIA_FERJ = "ferj"
 
 # Allowlist em vez de blocklist: continua correto se o Vasco cair para a Série B.
 #   1 Série A · 2 Série B · 3 Série C · 5 Série D · 4 Profissional (Copa do Brasil)
-CATEGORIAS_PROFISSIONAIS = {"1", "2", "3", "4", "5", CATEGORIA_FOTMOB, CATEGORIA_FERJ}
+CATEGORIAS_PROFISSIONAIS = {"1", "2", "3", "4", "5", CATEGORIA_NINJAS, CATEGORIA_FERJ}
 
 # Categorias que sabidamente NÃO são o time profissional masculino.
 #   55 Feminino · 56 Sub-20 · 62 SUB17 · 97 Sub-15
 CATEGORIAS_BASE = {"55", "56", "62", "97"}
 
-# --- FotMob -----------------------------------------------------------------
+# --- API Ninjas -------------------------------------------------------------
 # A Sul-Americana não está na CBF, e o site da CONMEBOL barra o runner do GitHub
-# (firewall anti-robô) e escolhe as emissoras pelo país de quem acessa. O FotMob
-# não é oficial, mas tem um guia de TV por país com o país na URL. Os termos do
-# site não permitem uso automatizado: se ele bloquear, o bot avisa no Telegram e
-# segue com a CBF (ver vascotv.fotmob e cli.comando_sync).
-FOTMOB_URL = "https://www.fotmob.com"
-FOTMOB_VASCO_ID = "10276"
-FOTMOB_PAIS = "br"
+# (firewall anti-robô). A API Ninjas tem datas, fases e estádios, mas não tem
+# transmissão: esses jogos saem com "Não informado". Chave grátis no secret
+# APININJAS_KEY; se ela falhar, o bot avisa no Telegram e segue com a CBF.
+NINJAS_URL = "https://api.api-ninjas.com/v1/soccermatches"
+NINJAS_VASCO_ID = "soccer-vasco-da-gama"
 
-# leagueId do FotMob -> nome na mensagem. O ID é da competição, não da edição,
-# então não muda de um ano para o outro (é o número em fotmob.com/leagues/<ID>/...).
-FOTMOB_LIGAS = {
-    "299": "Copa Sul-Americana",
+# Valor de `league` na API -> nome na mensagem. Fora delas, a resposta é [].
+NINJAS_LIGAS = {
+    "sudamericana": "Copa Sul-Americana",
+    "libertadores": "Copa Libertadores",
 }
 
-# Ligas que a CBF já cobre, mas onde o FotMob preenche buracos. O endpoint
+# Ligas que a CBF já cobre, mas onde a API Ninjas preenche buracos. O endpoint
 # "onde assistir" da CBF some com jogo adiado até ele ganhar transmissão (em
-# 11/2026 faltavam Chapecoense x Vasco, remarcado da rodada 21, e a rodada 38).
-# Daqui só entra jogo de rodada que a CBF não tem; quando ela publicar, o dela
-# assume o lugar (ver cli._unir_fontes).
-#   leagueId do FotMob -> (campeonato_id, campeonato_nome, categoria_id, categoria_nome) da CBF
-FOTMOB_COMPLEMENTO = {
-    "268": ("42", "Campeonato Brasileiro", "1", "Série A"),
+# 11/2026 faltava Chapecoense x Vasco, remarcado da rodada 21). Daqui só entra
+# confronto que a CBF não tem; quando ela publicar, o dela assume o lugar (ver
+# cli._unir_fontes).
+#   league -> (campeonato_id, campeonato_nome, categoria_id, categoria_nome) da CBF
+NINJAS_COMPLEMENTO = {
+    "brasileirao": ("42", "Campeonato Brasileiro", "1", "Série A"),
 }
 
-# Fases como vêm do FotMob -> como aparecem na mensagem.
-FOTMOB_FASES = {
-    "Group Stage": "Fase de grupos",
-    "1st Round": "Primeira fase",
-    "Knockout Round Play-offs": "Playoffs das oitavas",
+# Fases como vêm da API -> como aparecem na mensagem. "Group X" vira
+# "Fase de grupos · Grupo X" (ver ninjas._fase).
+NINJAS_FASES = {
+    "First Stage": "Primeira fase",
+    "Second Stage": "Segunda fase",
+    "Third Stage": "Terceira fase",
+    "Knockout Round Playoffs": "Playoffs das oitavas",
     "Round of 16": "Oitavas de final",
-    "8th Finals": "Oitavas de final",
-    "Quarter-finals": "Quartas de final",
-    "Semi-finals": "Semifinal",
+    "Quarterfinals": "Quartas de final",
+    "Semifinals": "Semifinal",
     "Final": "Final",
 }
 
-# O guia usa isto no lugar do nome quando ainda não há canal.
-FOTMOB_SEM_CANAL = {"Canal a confirmar"}
+# Grafias da API -> como a CBF escreve. Serve para a mensagem e para casar o
+# mesmo confronto nas duas fontes (ver ninjas.chave_time, que já ignora acento,
+# caixa e "SAF"/"FC").
+NINJAS_TIMES = {
+    "Atlético-MG": "Atlético Mineiro",
+    "Atlético-GO": "Atlético Goianiense",
+    "Athletico-PR": "Athletico Paranaense",
+}
 
 # --- FERJ (Campeonato Carioca) ----------------------------------------------
 # A FERJ não tem API: a tabela é um PDF na página de documentos, com endereço

@@ -188,10 +188,16 @@ class Jogo:
 
     @property
     def etapa(self) -> str:
-        """'rodada 29' na CBF; no FotMob a fase já vem por extenso ('Semifinal')."""
+        """'rodada 29' na CBF; nas outras fontes a fase já vem por extenso ('Semifinal')."""
         if self.rodada.isdigit():
             return f"rodada {self.rodada}"
         return self.rodada
+
+    @property
+    def competicao_e_etapa(self) -> str:
+        """'Brasileirão · Série A — rodada 29'; sem etapa conhecida, só a competição."""
+        etapa = self.etapa
+        return f"{self.competicao} — {etapa}" if etapa else self.competicao
 
     @property
     def data_hora_curta(self) -> str:

@@ -8,7 +8,7 @@ import sys
 from dataclasses import replace
 from datetime import date, datetime, timedelta
 
-from . import cbf, config, ferj, fotmob, render, storage, telegram
+from . import cbf, config, ferj, ninjas, render, storage, telegram
 from .diff import comparar
 from .filtros import jogos_do_vasco, ordenar
 from .models import Jogo
@@ -36,49 +36,31 @@ def _resumir(jogos: list[Jogo]) -> None:
     print(f"\n{len(jogos)} jogo(s) do Vasco profissional na janela:")
     for jogo in jogos:
         print(f"  {jogo.data_hora_curta}  {jogo.confronto}")
-        print(f"      {jogo.competicao} — {jogo.etapa} | {jogo.local_formatado}")
+        print(f"      {jogo.competicao_e_etapa} | {jogo.local_formatado}")
         print(f"      TV: {jogo.onde_assistir}")
 
 
-FONTE_FOTMOB = "FotMob"
+FONTE_NINJAS = "API Ninjas"
 FONTE_FERJ = "FERJ"
 
 
-def _do_fotmob(jogo: Jogo) -> bool:
-    return jogo.id_jogo.startswith("fotmob-")
+def _da_ninjas(jogo: Jogo) -> bool:
+    return jogo.id_jogo.startswith("ninjas-")
 
 
-def _manter_transmissoes(novos: list[Jogo], anteriores: list[Jogo]) -> list[Jogo]:
-    """O guia de TV do FotMob só cobre 7 dias a partir de hoje.
+def _buscar_ninjas(inicio, fim, anterior: list[Jogo]) -> tuple[list[Jogo], str | None]:
+    """Jogos da API Ninjas e o erro, se houve.
 
-    Sem isto, o jogo que acabou de sair do guia (ou que sumiu dele por um
-    soluço) perderia os canais e geraria um aviso falso de transmissão.
-    """
-    canais = {jogo.id_jogo: jogo.transmissoes for jogo in anteriores}
-    return [
-        replace(jogo, transmissoes=canais[jogo.id_jogo])
-        if not jogo.transmissoes and canais.get(jogo.id_jogo)
-        else jogo
-        for jogo in novos
-    ]
-
-
-def _buscar_fotmob(
-    inicio, fim, anterior: list[Jogo], da_cbf: list[Jogo]
-) -> tuple[list[Jogo], str | None]:
-    """Jogos do FotMob e o erro, se houve.
-
-    Diferente da CBF, falha aqui não aborta o run: o FotMob não é oficial e pode
-    bloquear a qualquer hora, e isso não pode derrubar Brasileirão e Copa do
-    Brasil. Os jogos dele ficam como estavam no snapshot — sem isso seriam
-    anunciados como "saiu do calendário".
+    Diferente da CBF, falha aqui não aborta o run: é uma fonte complementar, e
+    isso não pode derrubar Brasileirão e Copa do Brasil. Os jogos dela ficam
+    como estavam no snapshot — sem isso seriam anunciados como "saiu do
+    calendário".
     """
     try:
-        do_fotmob = fotmob.buscar_todos(inicio, fim, da_cbf=da_cbf)
-        return _manter_transmissoes(do_fotmob, anterior), None
-    except fotmob.ErroFotMob as erro:
-        log.error("FotMob: %s", erro)
-        return [jogo for jogo in anterior if _do_fotmob(jogo)], str(erro)
+        return ninjas.buscar_todos(inicio, fim), None
+    except ninjas.ErroNinjas as erro:
+        log.error("API Ninjas: %s", erro)
+        return [jogo for jogo in anterior if _da_ninjas(jogo)], str(erro)
 
 
 def _da_ferj(jogo: Jogo) -> bool:
@@ -88,7 +70,7 @@ def _da_ferj(jogo: Jogo) -> bool:
 def _buscar_ferj(inicio, fim, anterior: list[Jogo]) -> tuple[list[Jogo], str | None]:
     """Jogos do Carioca e o erro, se houve.
 
-    Como no FotMob, falha aqui não aborta o run: o PDF da FERJ muda de cara de
+    Como na API Ninjas, falha aqui não aborta o run: o PDF da FERJ muda de cara de
     uma versão para outra. Os jogos do Carioca ficam como estavam no snapshot.
     """
     try:
@@ -98,50 +80,81 @@ def _buscar_ferj(inicio, fim, anterior: list[Jogo]) -> tuple[list[Jogo], str | N
         return [jogo for jogo in anterior if _da_ferj(jogo)], str(erro)
 
 
-def _rodada_cbf(jogo: Jogo) -> tuple[str, int, str] | None:
-    """Identifica o jogo de liga por rodada, para casar CBF e FotMob.
+def _complementar(jogo: Jogo) -> bool:
+    """Jogo da API Ninjas numa liga que a CBF também cobre (o Brasileirão)."""
+    campeonatos = {c[0] for c in config.NINJAS_COMPLEMENTO.values()}
+    return _da_ninjas(jogo) and jogo.campeonato_id in campeonatos
 
-    O ano separa temporadas: a janela de 400 dias pega a tabela do ano seguinte
-    assim que a CBF publica, e a rodada 21 de lá não é a de agora.
+
+def _confronto_liga(jogo: Jogo) -> tuple[str, int, str, str] | None:
+    """Identifica o jogo de liga pelo confronto, para casar CBF e API Ninjas.
+
+    A API Ninjas não dá a rodada, mas na liga cada mandante x visitante só
+    acontece uma vez por temporada. O ano separa temporadas: a janela de 400
+    dias pega a tabela do ano seguinte assim que ela sai.
     """
-    complementares = {c[0]: c[2] for c in config.FOTMOB_COMPLEMENTO.values()}
+    complementares = {c[0]: c[2] for c in config.NINJAS_COMPLEMENTO.values()}
     if (
         complementares.get(jogo.campeonato_id) != jogo.categoria_id
-        or not jogo.rodada.isdigit()
-        or jogo.inicio is None
+        or jogo.dia is None
         or config.VASCO_ID not in (jogo.mandante.id, jogo.visitante.id)
     ):
         return None
-    return (jogo.campeonato_id, jogo.inicio.year, jogo.rodada)
+
+    def chave(time) -> str:
+        return "vasco" if time.id == config.VASCO_ID else ninjas.chave_time(time.nome)
+
+    return (jogo.campeonato_id, jogo.dia.year, chave(jogo.mandante), chave(jogo.visitante))
 
 
 def _unir_fontes(
-    da_cbf: list[Jogo], do_fotmob: list[Jogo], anterior: list[Jogo]
+    da_cbf: list[Jogo], do_ninjas: list[Jogo], anterior: list[Jogo]
 ) -> tuple[list[Jogo], dict[str, Jogo]]:
-    """Junta as fontes; a CBF manda quando as duas têm a mesma rodada.
+    """Junta as fontes; a CBF manda quando as duas têm o mesmo jogo.
 
-    Devolve também {id do FotMob -> jogo da CBF} para o jogo que já estava no
-    snapshot pelo FotMob e agora a CBF publicou: é o mesmo jogo trocando de
+    Do Brasileirão da API Ninjas só entra o que falta na CBF: nem o mesmo
+    confronto, nem outro jogo do Vasco no mesmo dia. O dia cobre a grafia de
+    time que ainda não casa (aí o log pede para acrescentar o nome em
+    config.NINJAS_TIMES); o confronto cobre a remarcação que só uma fonte viu.
+
+    Devolve também {id da API Ninjas -> jogo da CBF} para o jogo que já estava
+    no snapshot por ela e agora a CBF publicou: é o mesmo jogo trocando de
     fonte, não um que saiu e outro que entrou.
     """
-    da_cbf_por_rodada = {}
+    da_cbf_por_confronto = {}
+    dias_cbf = set()
     for jogo in da_cbf:
-        chave = _rodada_cbf(jogo)
-        if chave:
-            da_cbf_por_rodada[chave] = jogo
-    completos = [
-        jogo for jogo in do_fotmob if _rodada_cbf(jogo) not in da_cbf_por_rodada
-    ]
+        if chave := _confronto_liga(jogo):
+            da_cbf_por_confronto[chave] = jogo
+            dias_cbf.add((jogo.campeonato_id, jogo.dia))
+
+    completos = []
+    for jogo in do_ninjas:
+        if not _complementar(jogo):
+            completos.append(jogo)
+            continue
+        chave = _confronto_liga(jogo)
+        if chave is None or chave in da_cbf_por_confronto:
+            continue
+        if (jogo.campeonato_id, jogo.dia) in dias_cbf:
+            log.warning(
+                "API Ninjas: %s cai no dia de um jogo da CBF com outro adversário; "
+                "ignorado (nome a acrescentar em config.NINJAS_TIMES?)",
+                jogo.confronto,
+            )
+            continue
+        completos.append(jogo)
+
     trocas = {
-        jogo.id_jogo: da_cbf_por_rodada[chave]
+        jogo.id_jogo: da_cbf_por_confronto[chave]
         for jogo in anterior
-        if _do_fotmob(jogo) and (chave := _rodada_cbf(jogo)) in da_cbf_por_rodada
+        if _complementar(jogo) and (chave := _confronto_liga(jogo)) in da_cbf_por_confronto
     }
     return da_cbf + completos, trocas
 
 
 def _como_na_cbf(antigo: Jogo, da_cbf: Jogo) -> Jogo:
-    """A versão do FotMob no snapshot, reescrita com a grafia da CBF.
+    """A versão da API Ninjas no snapshot, reescrita com a grafia da CBF.
 
     Nome de time, estádio e caixa dos canais variam entre as fontes ("RB
     Bragantino", "SporTV"); sem isto a troca de fonte viraria aviso de mudança.
@@ -177,25 +190,25 @@ def _avisar_fonte(fonte: str, erro: str | None, dry_run: bool) -> None:
 def comando_sync(args: argparse.Namespace) -> int:
     inicio, fim = cbf.janela_padrao()
     log.info("Buscando jogos de %s a %s", inicio, fim)
-    # Falha da CBF aborta o run (ErroCBF sobe até main); a do FotMob, não.
+    # Falha da CBF aborta o run (ErroCBF sobe até main); a das outras, não.
     da_cbf = cbf.buscar_todos(inicio, fim)
     anterior = storage.carregar_snapshot()
-    do_fotmob, erro_fotmob = _buscar_fotmob(inicio, fim, anterior or [], da_cbf)
+    do_ninjas, erro_ninjas = _buscar_ninjas(inicio, fim, anterior or [])
     da_ferj, erro_ferj = _buscar_ferj(inicio, fim, anterior or [])
-    unidos, trocas = _unir_fontes(da_cbf, do_fotmob, anterior or [])
+    unidos, trocas = _unir_fontes(da_cbf, do_ninjas, anterior or [])
     jogos = jogos_do_vasco(unidos + da_ferj)
-    _avisar_fonte(FONTE_FOTMOB, erro_fotmob, args.dry_run)
+    _avisar_fonte(FONTE_NINJAS, erro_ninjas, args.dry_run)
     _avisar_fonte(FONTE_FERJ, erro_ferj, args.dry_run)
     if trocas:
         log.info(
-            "Passaram do FotMob para a CBF: %s",
+            "Passaram da API Ninjas para a CBF: %s",
             {antigo: novo.id_jogo for antigo, novo in trocas.items()},
         )
         anterior = [
             _como_na_cbf(jogo, trocas[jogo.id_jogo]) if jogo.id_jogo in trocas else jogo
             for jogo in anterior
         ]
-        # O lembrete já enviado pelo id do FotMob vale para o id da CBF.
+        # O lembrete já enviado pelo id da API Ninjas vale para o id da CBF.
         enviados = storage.carregar_lembretes()
         herdados = {trocas[i].id_jogo for i in enviados & trocas.keys()}
         if herdados and not args.dry_run:
@@ -320,7 +333,7 @@ def construir_parser() -> argparse.ArgumentParser:
 
     parser = argparse.ArgumentParser(
         prog="vascotv",
-        description="Monitora onde assistir os jogos do Vasco (CBF, FotMob e FERJ).",
+        description="Monitora onde assistir os jogos do Vasco (CBF, FERJ e API Ninjas).",
         parents=[comuns],
     )
     sub = parser.add_subparsers(dest="comando", required=True)

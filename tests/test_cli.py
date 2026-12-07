@@ -6,7 +6,7 @@ import pytest
 
 from dataclasses import replace
 
-from vascotv import cbf, cli, config, diff, ferj, fotmob, storage, telegram
+from vascotv import cbf, cli, config, diff, ferj, ninjas, storage, telegram
 
 
 class _RelogioParado(datetime):
@@ -35,8 +35,8 @@ def ambiente(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "_hoje", lambda: TERCA)
     monkeypatch.setattr(telegram, "enviar", lambda texto, **kw: enviadas.append(texto))
     monkeypatch.setattr(diff, "datetime", _RelogioParado)
-    # Os testes que precisam do FotMob sobrescrevem; os outros não tocam a rede.
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [])
+    # Os testes que precisam da API Ninjas sobrescrevem; os outros não tocam a rede.
+    monkeypatch.setattr(ninjas, "buscar_todos", lambda *a, **kw: [])
     monkeypatch.setattr(ferj, "buscar_todos", lambda *a, **kw: [])
     return enviadas
 
@@ -101,93 +101,90 @@ def test_falha_da_api_devolve_codigo_de_erro(ambiente, monkeypatch):
     assert cli.main(["sync"]) == 1
 
 
+BOCA = "ninjas-sudamericana-2026-semifinals-vasco-da-gama-boca-juniors"
+
+
 def _boca(fazer_jogo, **alteracoes):
     base = dict(
-        id_jogo="fotmob-1000021776",
+        id_jogo=BOCA,
         data="20/10/2026",
         hora="21:30",
         rodada="Semifinal · volta",
-        local="Estadio Jornalista Mário Filho (Maracanã) - Rio de Janeiro",
+        local="Estadio do Maracana - Rio de Janeiro",
         mandante={"id": config.VASCO_ID, "nome": "Vasco da Gama"},
-        visitante={"id": "fotmob:10077", "nome": "Boca Juniors"},
-        transmissoes=[{"nome": "SBT"}, {"nome": "Paramount+"}],
-        competicao={"campeonato_nome": "Copa Sul-Americana", "categoria_id": "fotmob"},
+        visitante={"id": "ninjas:soccer-boca-juniors", "nome": "Boca Juniors"},
+        transmissoes=[],
+        competicao={
+            "campeonato_id": "ninjas-sudamericana",
+            "campeonato_nome": "Copa Sul-Americana",
+            "categoria_id": "ninjas",
+        },
     )
     base.update(alteracoes)
     return fazer_jogo(**base)
 
 
-def _fotmob_falha(monkeypatch):
-    def explode(*a, **kw):
-        raise fotmob.ErroFotMob("/api/data/teams falhou: resposta não é JSON")
+def _ninjas_devolve(monkeypatch, *lista):
+    monkeypatch.setattr(ninjas, "buscar_todos", lambda *a, **kw: list(lista))
 
-    monkeypatch.setattr(fotmob, "buscar_todos", explode)
+
+def _ninjas_falha(monkeypatch):
+    def explode(*a, **kw):
+        raise ninjas.ErroNinjas("HTTP 401 (sudamericana): Invalid API Key.")
+
+    monkeypatch.setattr(ninjas, "buscar_todos", explode)
 
 
 def test_jogo_novo_da_sul_americana_e_notificado(ambiente, monkeypatch, jogos, fazer_jogo):
     _com_api(monkeypatch, jogos)
     cli.main(["sync"])
 
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [_boca(fazer_jogo)])
+    _ninjas_devolve(monkeypatch, _boca(fazer_jogo))
     assert cli.main(["sync"]) == 0
 
     (mensagem,) = ambiente
     assert "Jogo novo no calendário" in mensagem
     assert "Copa Sul-Americana — Semifinal · volta" in mensagem
-    assert "Paramount+, SBT" in mensagem
+    assert "Não informado" in mensagem
     assert "desconhecida" not in mensagem
 
 
-def test_falha_do_fotmob_avisa_uma_vez_e_segue_com_a_cbf(ambiente, monkeypatch, jogos, fazer_jogo):
-    """O FotMob não é oficial e pode bloquear; isso não pode derrubar a CBF."""
+def test_falha_da_api_ninjas_avisa_uma_vez_e_segue_com_a_cbf(ambiente, monkeypatch, jogos, fazer_jogo):
+    """A API Ninjas é complementar; cair não pode derrubar a CBF."""
     _com_api(monkeypatch, jogos)
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [_boca(fazer_jogo)])
+    _ninjas_devolve(monkeypatch, _boca(fazer_jogo))
     cli.main(["sync"])
 
-    _fotmob_falha(monkeypatch)
+    _ninjas_falha(monkeypatch)
     remarcado = [fazer_jogo(hora="21:30") if j.id_jogo == "832172" else j for j in jogos]
     monkeypatch.setattr(cbf, "buscar_todos", lambda *a, **kw: remarcado)
 
     assert cli.main(["sync"]) == 0
     aviso, calendario = ambiente
-    assert "Problema ao consultar o FotMob" in aviso
-    assert "não é JSON" in aviso
-    # A CBF seguiu normal e o jogo do FotMob não foi dado como removido.
+    assert "Problema ao consultar a API Ninjas" in aviso
+    assert "Os jogos da Sul-Americana ficam como estavam" in aviso
+    # A CBF seguiu normal e o jogo da API Ninjas não foi dado como removido.
     assert "20:30</s> → <b>21:30" in calendario
     assert "saiu do calendário" not in calendario
-    assert "fotmob-1000021776" in {j.id_jogo for j in storage.carregar_snapshot()}
+    assert BOCA in {j.id_jogo for j in storage.carregar_snapshot()}
 
     # Segunda falha seguida: sem aviso repetido.
     assert cli.main(["sync"]) == 0
     assert len(ambiente) == 2
 
 
-def test_fotmob_voltando_avisa(ambiente, monkeypatch, jogos, fazer_jogo):
+def test_api_ninjas_voltando_avisa(ambiente, monkeypatch, jogos, fazer_jogo):
     _com_api(monkeypatch, jogos)
     cli.main(["sync"])
-    _fotmob_falha(monkeypatch)
+    _ninjas_falha(monkeypatch)
     cli.main(["sync"])
 
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [])
+    _ninjas_devolve(monkeypatch)
     assert cli.main(["sync"]) == 0
 
-    assert "voltou a responder" in ambiente[-1]
+    assert "A API Ninjas voltou a responder" in ambiente[-1]
+    assert "A Sul-Americana volta a ser atualizada" in ambiente[-1]
     assert not config.ALERTAS_PATH.exists()
-
-
-def test_jogo_que_sai_do_guia_de_tv_mantem_os_canais(ambiente, monkeypatch, jogos, fazer_jogo):
-    """O guia só cobre 7 dias; perder os canais geraria aviso falso."""
-    _com_api(monkeypatch, jogos)
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [_boca(fazer_jogo)])
-    cli.main(["sync"])
-
-    sem_canal = _boca(fazer_jogo, transmissoes=[])
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [sem_canal])
-    assert cli.main(["sync"]) == 0
-
-    assert ambiente == []
-    (boca,) = [j for j in storage.carregar_snapshot() if j.id_jogo == "fotmob-1000021776"]
-    assert boca.onde_assistir == "Paramount+, SBT"
 
 
 def test_falha_no_envio_preserva_o_snapshot_antigo(ambiente, monkeypatch, jogos, fazer_jogo):
@@ -208,17 +205,20 @@ def test_falha_no_envio_preserva_o_snapshot_antigo(ambiente, monkeypatch, jogos,
 
 
 # --- buracos do Brasileirão na CBF --------------------------------------------
+CHAPE = "ninjas-brasileirao-2026-chapecoense-vasco-da-gama"
+
+
 def _chape(fazer_jogo, **alteracoes):
-    """Como o FotMob entrega o jogo adiado que a CBF não publicou."""
+    """Como a API Ninjas entrega o jogo adiado que a CBF não publicou (sem rodada)."""
     base = dict(
-        id_jogo="fotmob-5103573",
+        id_jogo=CHAPE,
         data="14/11/2026",
         hora="20:30",
-        rodada="21",
+        rodada="",
         local="Arena Condá - Chapecó",
-        mandante={"id": "fotmob:197693", "nome": "Chapecoense"},
+        mandante={"id": "ninjas:soccer-chapecoense", "nome": "Chapecoense"},
         visitante={"id": config.VASCO_ID, "nome": "Vasco da Gama"},
-        transmissoes=[{"nome": "SporTV"}, {"nome": "Premiere"}],
+        transmissoes=[],
     )
     base.update(alteracoes)
     return fazer_jogo(**base)
@@ -238,36 +238,37 @@ def _chape_na_cbf(fazer_jogo, **alteracoes):
     return fazer_jogo(**base)
 
 
-def test_rodada_que_falta_na_cbf_vem_do_fotmob(ambiente, monkeypatch, jogos, fazer_jogo):
+def _vasco_x_chape_na_cbf(fazer_jogo):
+    """O returno, em São Januário: a CBF já conhece a Chapecoense na temporada."""
+    return _chape_na_cbf(
+        fazer_jogo,
+        id_jogo="831500",
+        data="10/05/2026",
+        rodada="5",
+        mandante={"id": config.VASCO_ID, "nome": "Vasco da Gama Saf"},
+        visitante={"id": "20010", "nome": "Chapecoense Saf"},
+    )
+
+
+def test_confronto_que_falta_na_cbf_vem_da_api_ninjas(ambiente, monkeypatch, jogos, fazer_jogo):
     _com_api(monkeypatch, jogos)
     cli.main(["sync"])
 
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [_chape(fazer_jogo)])
+    _ninjas_devolve(monkeypatch, _chape(fazer_jogo))
     assert cli.main(["sync"]) == 0
 
     (mensagem,) = ambiente
     assert "Jogo novo no calendário" in mensagem
     assert "Chapecoense x Vasco" in mensagem
-    assert "Brasileirão · Série A — rodada 21" in mensagem
+    # Sem rodada conhecida, a linha fica só com a competição, sem travessão solto.
+    assert "🏆 Brasileirão · Série A\n" in mensagem
 
 
-def test_sync_passa_a_lista_da_cbf_ao_fotmob(ambiente, monkeypatch, jogos):
-    _com_api(monkeypatch, jogos)
-    recebido = {}
-    monkeypatch.setattr(
-        fotmob, "buscar_todos", lambda *a, **kw: recebido.update(kw) or []
-    )
-
-    cli.main(["sync"])
-
-    assert [j.id_jogo for j in recebido["da_cbf"]] == [j.id_jogo for j in jogos]
-
-
-def test_rodada_que_a_cbf_tem_ignora_o_fotmob(ambiente, monkeypatch, fazer_jogo):
-    """Remarcação que só o FotMob refletiu: a CBF manda, sem jogo duplicado."""
+def test_confronto_que_a_cbf_tem_ignora_a_api_ninjas(ambiente, monkeypatch, fazer_jogo):
+    """Remarcação que só a API Ninjas refletiu: a CBF manda, sem jogo duplicado."""
     _com_api(monkeypatch, [_chape_na_cbf(fazer_jogo, data="12/11/2026")])
     cli.main(["sync"])
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [_chape(fazer_jogo)])
+    _ninjas_devolve(monkeypatch, _chape(fazer_jogo))
 
     assert cli.main(["sync"]) == 0
 
@@ -275,10 +276,33 @@ def test_rodada_que_a_cbf_tem_ignora_o_fotmob(ambiente, monkeypatch, fazer_jogo)
     assert [j.id_jogo for j in storage.carregar_snapshot()] == ["831999"]
 
 
-def test_mesma_rodada_de_outro_ano_nao_conta(ambiente, monkeypatch, fazer_jogo):
-    """A janela de 400 dias pega a tabela do ano seguinte; a rodada 21 dela é outra."""
+def test_o_returno_nao_conta_como_o_mesmo_confronto(ambiente, monkeypatch, fazer_jogo):
+    """Mandante e visitante trocados são o outro jogo da temporada."""
+    _com_api(monkeypatch, [_vasco_x_chape_na_cbf(fazer_jogo)])
+    _ninjas_devolve(monkeypatch, _chape(fazer_jogo))
+
+    cli.main(["sync"])
+
+    assert {j.id_jogo for j in storage.carregar_snapshot()} == {"831500", CHAPE}
+
+
+def test_nome_que_nao_casa_no_dia_de_jogo_da_cbf_e_ignorado(ambiente, monkeypatch, fazer_jogo):
+    """Grafia desconhecida viraria jogo duplicado; o dia ocupado segura (e vai ao log)."""
+    _com_api(monkeypatch, [_chape_na_cbf(fazer_jogo)])
+    _ninjas_devolve(
+        monkeypatch,
+        _chape(fazer_jogo, mandante={"id": "ninjas:soccer-chapecoense", "nome": "Chape"}),
+    )
+
+    cli.main(["sync"])
+
+    assert [j.id_jogo for j in storage.carregar_snapshot()] == ["831999"]
+
+
+def test_mesmo_confronto_de_outro_ano_nao_conta(ambiente, monkeypatch, fazer_jogo):
+    """A janela de 400 dias pega a tabela do ano seguinte; o confronto de lá é outro."""
     _com_api(monkeypatch, [_chape_na_cbf(fazer_jogo, data="14/07/2027")])
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [_chape(fazer_jogo)])
+    _ninjas_devolve(monkeypatch, _chape(fazer_jogo))
 
     cli.main(["sync"])
 
@@ -287,11 +311,11 @@ def test_mesma_rodada_de_outro_ano_nao_conta(ambiente, monkeypatch, fazer_jogo):
 
 def test_cbf_publicar_o_jogo_troca_a_fonte_em_silencio(ambiente, monkeypatch, fazer_jogo):
     _com_api(monkeypatch, [])
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [_chape(fazer_jogo)])
+    _ninjas_devolve(monkeypatch, _chape(fazer_jogo))
     cli.main(["sync"])
-    storage.salvar_lembretes({"fotmob-5103573"})
+    storage.salvar_lembretes({CHAPE})
 
-    _com_api(monkeypatch, [_chape_na_cbf(fazer_jogo)])
+    _com_api(monkeypatch, [_chape_na_cbf(fazer_jogo, transmissoes=[])])
     assert cli.main(["sync"]) == 0
 
     assert ambiente == []
@@ -301,7 +325,7 @@ def test_cbf_publicar_o_jogo_troca_a_fonte_em_silencio(ambiente, monkeypatch, fa
 
 def test_troca_de_fonte_ainda_avisa_mudanca_real(ambiente, monkeypatch, fazer_jogo):
     _com_api(monkeypatch, [])
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [_chape(fazer_jogo)])
+    _ninjas_devolve(monkeypatch, _chape(fazer_jogo))
     cli.main(["sync"])
 
     _com_api(monkeypatch, [_chape_na_cbf(fazer_jogo, hora="21:00")])
@@ -309,16 +333,17 @@ def test_troca_de_fonte_ainda_avisa_mudanca_real(ambiente, monkeypatch, fazer_jo
 
     (mensagem,) = ambiente
     assert "20:30</s> → <b>21:00" in mensagem
+    assert "Premiere, Sportv" in mensagem
     assert "saiu do calendário" not in mensagem
     assert "Jogo novo" not in mensagem
 
 
-def test_falha_do_fotmob_nao_duplica_rodada_que_a_cbf_publicou(ambiente, monkeypatch, fazer_jogo):
+def test_falha_da_api_ninjas_nao_duplica_jogo_que_a_cbf_publicou(ambiente, monkeypatch, fazer_jogo):
     _com_api(monkeypatch, [])
-    monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [_chape(fazer_jogo)])
+    _ninjas_devolve(monkeypatch, _chape(fazer_jogo))
     cli.main(["sync"])
 
-    _fotmob_falha(monkeypatch)
+    _ninjas_falha(monkeypatch)
     _com_api(monkeypatch, [_chape_na_cbf(fazer_jogo)])
     cli.main(["sync"])
 

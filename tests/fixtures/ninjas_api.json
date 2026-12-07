@@ -1,0 +1,988 @@
+{
+ "_origem": "Respostas reais de api.api-ninjas.com/v1/soccermatches em 07/12/2026 (team=soccer-vasco-da-gama, season=2026); brasileirao reduzido a alguns jogos.",
+ "sudamericana": [
+  {
+   "game_id": "sudamericana-20260407-vas-bar",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "group_stage",
+   "round": "Group G",
+   "leg": null,
+   "date": "2026-04-07",
+   "start_time": "2026-04-07T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-barracas-central",
+    "name": "Barracas Central",
+    "abbreviation": "BAR"
+   },
+   "away_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "home_score": 0,
+   "away_score": 0,
+   "period_scores": {
+    "home": [
+     0,
+     0
+    ],
+    "away": [
+     0,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": null,
+   "venue": {
+    "name": "Florencio Solá",
+    "city": "Buenos Aires",
+    "state": null,
+    "country": null
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260414-aud-vas",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "group_stage",
+   "round": "Group G",
+   "leg": null,
+   "date": "2026-04-14",
+   "start_time": "2026-04-15T00:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "away_team": {
+    "team_id": "soccer-audax-italiano",
+    "name": "Audax Italiano",
+    "abbreviation": "AUD"
+   },
+   "home_score": 1,
+   "away_score": 2,
+   "period_scores": {
+    "home": [
+     1,
+     0
+    ],
+    "away": [
+     0,
+     2
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": "soccer-audax-italiano",
+   "venue": {
+    "name": "Estádio São Januário",
+    "city": "Rio de Janeiro",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260430-oli-vas",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "group_stage",
+   "round": "Group G",
+   "leg": null,
+   "date": "2026-04-30",
+   "start_time": "2026-04-30T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "away_team": {
+    "team_id": "soccer-club-olimpia",
+    "name": "Club Olimpia",
+    "abbreviation": "OLI"
+   },
+   "home_score": 3,
+   "away_score": 0,
+   "period_scores": {
+    "home": [
+     1,
+     2
+    ],
+    "away": [
+     0,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Estádio São Januário",
+    "city": "Rio de Janeiro",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260506-vas-aud",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "group_stage",
+   "round": "Group G",
+   "leg": null,
+   "date": "2026-05-06",
+   "start_time": "2026-05-06T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-audax-italiano",
+    "name": "Audax Italiano",
+    "abbreviation": "AUD"
+   },
+   "away_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "home_score": 1,
+   "away_score": 2,
+   "period_scores": {
+    "home": [
+     1,
+     0
+    ],
+    "away": [
+     0,
+     2
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Estadio Municipal de La Florida",
+    "city": "Santiago",
+    "state": null,
+    "country": null
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260520-vas-oli",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "group_stage",
+   "round": "Group G",
+   "leg": null,
+   "date": "2026-05-20",
+   "start_time": "2026-05-20T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-club-olimpia",
+    "name": "Club Olimpia",
+    "abbreviation": "OLI"
+   },
+   "away_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "home_score": 3,
+   "away_score": 1,
+   "period_scores": {
+    "home": [
+     0,
+     3
+    ],
+    "away": [
+     1,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": "soccer-club-olimpia",
+   "venue": {
+    "name": "Defensores del Chaco",
+    "city": "Asunción",
+    "state": null,
+    "country": null
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260527-bar-vas",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "group_stage",
+   "round": "Group G",
+   "leg": null,
+   "date": "2026-05-27",
+   "start_time": "2026-05-27T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "away_team": {
+    "team_id": "soccer-barracas-central",
+    "name": "Barracas Central",
+    "abbreviation": "BAR"
+   },
+   "home_score": 3,
+   "away_score": 0,
+   "period_scores": {
+    "home": [
+     2,
+     1
+    ],
+    "away": [
+     0,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Estádio São Januário",
+    "city": "Rio de Janeiro",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260722-vas-dim",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "knockout",
+   "round": "Knockout Round Playoffs",
+   "leg": 1,
+   "date": "2026-07-22",
+   "start_time": "2026-07-22T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-independiente-medellin",
+    "name": "Independiente Medellín",
+    "abbreviation": "DIM"
+   },
+   "away_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "home_score": 2,
+   "away_score": 2,
+   "period_scores": {
+    "home": [
+     1,
+     1
+    ],
+    "away": [
+     0,
+     2
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": null,
+   "venue": {
+    "name": "Atanasio Girardot",
+    "city": "Medellin",
+    "state": null,
+    "country": null
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260729-dim-vas",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "knockout",
+   "round": "Knockout Round Playoffs",
+   "leg": 2,
+   "date": "2026-07-29",
+   "start_time": "2026-07-29T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "away_team": {
+    "team_id": "soccer-independiente-medellin",
+    "name": "Independiente Medellín",
+    "abbreviation": "DIM"
+   },
+   "home_score": 1,
+   "away_score": 0,
+   "period_scores": {
+    "home": [
+     0,
+     1
+    ],
+    "away": [
+     0,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": {
+    "home": 3,
+    "away": 2
+   },
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Estádio São Januário",
+    "city": "Rio de Janeiro",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260813-oli-vas",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "knockout",
+   "round": "Round of 16",
+   "leg": 1,
+   "date": "2026-08-13",
+   "start_time": "2026-08-13T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "away_team": {
+    "team_id": "soccer-club-olimpia",
+    "name": "Club Olimpia",
+    "abbreviation": "OLI"
+   },
+   "home_score": 0,
+   "away_score": 0,
+   "period_scores": {
+    "home": [
+     0,
+     0
+    ],
+    "away": [
+     0,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": null,
+   "venue": {
+    "name": "Estádio São Januário",
+    "city": "Rio de Janeiro",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260820-vas-oli",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "knockout",
+   "round": "Round of 16",
+   "leg": 2,
+   "date": "2026-08-20",
+   "start_time": "2026-08-20T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-club-olimpia",
+    "name": "Club Olimpia",
+    "abbreviation": "OLI"
+   },
+   "away_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "home_score": 1,
+   "away_score": 4,
+   "period_scores": {
+    "home": [
+     1,
+     0
+    ],
+    "away": [
+     2,
+     2
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": {
+    "home": 1,
+    "away": 4
+   },
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Defensores del Chaco",
+    "city": "Asunción",
+    "state": null,
+    "country": null
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260908-vas-sfe",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "knockout",
+   "round": "Quarterfinals",
+   "leg": 1,
+   "date": "2026-09-08",
+   "start_time": "2026-09-08T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-independiente-santa-fe",
+    "name": "Independiente Santa Fe",
+    "abbreviation": "SFE"
+   },
+   "away_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "home_score": 0,
+   "away_score": 0,
+   "period_scores": {
+    "home": [
+     0,
+     0
+    ],
+    "away": [
+     0,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": null,
+   "venue": {
+    "name": "Estadio Nemesio Camacho El Campín",
+    "city": "Bogota",
+    "state": null,
+    "country": null
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20260915-sfe-vas",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "knockout",
+   "round": "Quarterfinals",
+   "leg": 2,
+   "date": "2026-09-15",
+   "start_time": "2026-09-15T22:00:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "away_team": {
+    "team_id": "soccer-independiente-santa-fe",
+    "name": "Independiente Santa Fe",
+    "abbreviation": "SFE"
+   },
+   "home_score": 2,
+   "away_score": 0,
+   "period_scores": {
+    "home": [
+     1,
+     1
+    ],
+    "away": [
+     0,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": {
+    "home": 2,
+    "away": 0
+   },
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Estádio São Januário",
+    "city": "Rio de Janeiro",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20261013-vas-cabj",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "knockout",
+   "round": "Semifinals",
+   "leg": 1,
+   "date": "2026-10-13",
+   "start_time": "2026-10-14T00:30:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-boca-juniors",
+    "name": "Boca Juniors",
+    "abbreviation": "CABJ"
+   },
+   "away_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "home_score": 0,
+   "away_score": 1,
+   "period_scores": {
+    "home": [
+     0,
+     0
+    ],
+    "away": [
+     1,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Alberto José Armando (La Bombonera)",
+    "city": "Buenos Aires",
+    "state": null,
+    "country": null
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  },
+  {
+   "game_id": "sudamericana-20261020-cabj-vas",
+   "league": "sudamericana",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "knockout",
+   "round": "Semifinals",
+   "leg": 2,
+   "date": "2026-10-20",
+   "start_time": "2026-10-21T00:30:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "away_team": {
+    "team_id": "soccer-boca-juniors",
+    "name": "Boca Juniors",
+    "abbreviation": "CABJ"
+   },
+   "home_score": 1,
+   "away_score": 3,
+   "period_scores": {
+    "home": [
+     0,
+     1
+    ],
+    "away": [
+     2,
+     1
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": {
+    "home": 2,
+    "away": 3
+   },
+   "decided_in": "regulation",
+   "winner": "soccer-boca-juniors",
+   "venue": {
+    "name": "Estadio do Maracana",
+    "city": "Rio de Janeiro",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:14:19Z"
+  }
+ ],
+ "brasileirao": [
+  {
+   "game_id": "brasileirao-20260401-vas-cfc",
+   "league": "brasileirao",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "regular",
+   "round": null,
+   "leg": null,
+   "date": "2026-04-01",
+   "start_time": "2026-04-01T23:30:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-coritiba",
+    "name": "Coritiba",
+    "abbreviation": "CFC"
+   },
+   "away_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "home_score": 1,
+   "away_score": 1,
+   "period_scores": {
+    "home": [
+     0,
+     1
+    ],
+    "away": [
+     1,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": null,
+   "venue": {
+    "name": "Couto Pereira",
+    "city": "Curitiba",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:04:25Z"
+  },
+  {
+   "game_id": "brasileirao-20260919-cfc-vas",
+   "league": "brasileirao",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "regular",
+   "round": null,
+   "leg": null,
+   "date": "2026-09-19",
+   "start_time": "2026-09-19T23:30:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "away_team": {
+    "team_id": "soccer-coritiba",
+    "name": "Coritiba",
+    "abbreviation": "CFC"
+   },
+   "home_score": 5,
+   "away_score": 0,
+   "period_scores": {
+    "home": [
+     2,
+     3
+    ],
+    "away": [
+     0,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Estádio São Januário",
+    "city": "Rio de Janeiro",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-03T05:04:25Z"
+  },
+  {
+   "game_id": "brasileirao-20261114-vas-cha",
+   "league": "brasileirao",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "regular",
+   "round": null,
+   "leg": null,
+   "date": "2026-11-14",
+   "start_time": "2026-11-14T23:30:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-chapecoense",
+    "name": "Chapecoense",
+    "abbreviation": "CHA"
+   },
+   "away_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "home_score": 0,
+   "away_score": 2,
+   "period_scores": {
+    "home": [
+     0,
+     0
+    ],
+    "away": [
+     1,
+     1
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Arena Condá",
+    "city": "Chapecó",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-11-15T01:26:02Z"
+  },
+  {
+   "game_id": "brasileirao-20261128-vas-cam",
+   "league": "brasileirao",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "regular",
+   "round": null,
+   "leg": null,
+   "date": "2026-11-29",
+   "start_time": "2026-11-29T22:30:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-atletico-mg",
+    "name": "Atlético-MG",
+    "abbreviation": "CAM"
+   },
+   "away_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "home_score": 0,
+   "away_score": 2,
+   "period_scores": {
+    "home": [
+     0,
+     0
+    ],
+    "away": [
+     1,
+     1
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Arena MRV",
+    "city": "Belo Horizonte",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": "2026-11-28",
+   "updated_at": "2026-11-30T00:28:02Z"
+  },
+  {
+   "game_id": "brasileirao-20261202-vit-vas",
+   "league": "brasileirao",
+   "sport": "soccer",
+   "season": 2026,
+   "season_label": "2026",
+   "season_type": "regular",
+   "round": null,
+   "leg": null,
+   "date": "2026-12-02",
+   "start_time": "2026-12-03T00:30:00Z",
+   "status": "final",
+   "status_detail": null,
+   "period": 2,
+   "clock": null,
+   "home_team": {
+    "team_id": "soccer-vasco-da-gama",
+    "name": "Vasco da Gama",
+    "abbreviation": "VAS"
+   },
+   "away_team": {
+    "team_id": "soccer-vitoria",
+    "name": "Vitória",
+    "abbreviation": "VIT"
+   },
+   "home_score": 3,
+   "away_score": 0,
+   "period_scores": {
+    "home": [
+     2,
+     1
+    ],
+    "away": [
+     0,
+     0
+    ]
+   },
+   "penalty_scores": null,
+   "aggregate_scores": null,
+   "decided_in": "regulation",
+   "winner": "soccer-vasco-da-gama",
+   "venue": {
+    "name": "Estádio São Januário",
+    "city": "Rio de Janeiro",
+    "state": null,
+    "country": "BR"
+   },
+   "neutral_site": false,
+   "original_date": null,
+   "updated_at": "2026-12-03T02:30:02Z"
+  }
+ ]
+}
