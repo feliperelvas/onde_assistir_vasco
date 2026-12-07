@@ -4,7 +4,9 @@ from datetime import date, datetime
 
 import pytest
 
-from vascotv import cbf, cli, config, diff, fotmob, storage, telegram
+from dataclasses import replace
+
+from vascotv import cbf, cli, config, diff, ferj, fotmob, storage, telegram
 
 
 class _RelogioParado(datetime):
@@ -35,6 +37,7 @@ def ambiente(tmp_path, monkeypatch):
     monkeypatch.setattr(diff, "datetime", _RelogioParado)
     # Os testes que precisam do FotMob sobrescrevem; os outros não tocam a rede.
     monkeypatch.setattr(fotmob, "buscar_todos", lambda *a, **kw: [])
+    monkeypatch.setattr(ferj, "buscar_todos", lambda *a, **kw: [])
     return enviadas
 
 
@@ -481,3 +484,121 @@ def test_testar_dry_run_nao_envia(ambiente, capsys):
 
     assert ambiente == []
     assert "Teste do monitor do Vasco" in capsys.readouterr().out
+
+
+# --- Carioca (FERJ) -----------------------------------------------------------
+
+def _carioca(fazer_jogo, data="13/01/2027", data_ate="14/01/2027", **alteracoes):
+    """Como sai da tabela preliminar: data em par, sem horário nem TV."""
+    base = dict(
+        id_jogo="ferj-2027-taca-guanabara-vasco-da-gama-madureira",
+        data=data,
+        hora="",
+        rodada="Taça Guanabara, 1ª rodada",
+        local="São Januário",
+        mandante={"id": config.VASCO_ID, "nome": "Vasco da Gama"},
+        visitante={"id": "ferj-madureira", "nome": "Madureira"},
+        transmissoes=[],
+        competicao={
+            "campeonato_id": config.FERJ_CAMPEONATO_ID,
+            "campeonato_nome": config.FERJ_CAMPEONATO_NOME,
+            "categoria_id": config.CATEGORIA_FERJ,
+        },
+    )
+    base.update(alteracoes)
+    return replace(fazer_jogo(**base), data_ate=data_ate)
+
+
+def test_jogo_novo_do_carioca_e_notificado(ambiente, monkeypatch, jogos, fazer_jogo):
+    _com_api(monkeypatch, jogos)
+    cli.main(["sync"])
+
+    monkeypatch.setattr(ferj, "buscar_todos", lambda *a, **kw: [_carioca(fazer_jogo)])
+    assert cli.main(["sync"]) == 0
+
+    (mensagem,) = ambiente
+    assert "Jogo novo no calendário" in mensagem
+    assert "Vasco x Madureira" in mensagem
+    assert "Campeonato Carioca — Taça Guanabara, 1ª rodada" in mensagem
+    assert "13 ou 14/01 (qua ou qui), horário a definir" in mensagem
+    assert "desconhecida" not in mensagem
+
+
+def test_carioca_ganhando_data_e_horario_avisa(ambiente, monkeypatch, fazer_jogo):
+    _com_api(monkeypatch, [])
+    monkeypatch.setattr(ferj, "buscar_todos", lambda *a, **kw: [_carioca(fazer_jogo)])
+    cli.main(["sync"])
+
+    definido = _carioca(fazer_jogo, data="14/01/2027", data_ate="", hora="21:30",
+                        transmissoes=[{"nome": "SporTV"}])
+    monkeypatch.setattr(ferj, "buscar_todos", lambda *a, **kw: [definido])
+    assert cli.main(["sync"]) == 0
+
+    (mensagem,) = ambiente
+    assert "data: <s>13/01/2027 ou 14/01/2027</s> → <b>14/01/2027</b>" in mensagem
+    assert "horário: <s>—</s> → <b>21:30</b>" in mensagem
+    assert "transmissão: <s>Não informado</s> → <b>SporTV</b>" in mensagem
+
+
+def test_falha_da_ferj_avisa_e_mantem_o_carioca(ambiente, monkeypatch, jogos, fazer_jogo):
+    _com_api(monkeypatch, jogos)
+    monkeypatch.setattr(ferj, "buscar_todos", lambda *a, **kw: [_carioca(fazer_jogo)])
+    cli.main(["sync"])
+
+    def explode(*a, **kw):
+        raise ferj.ErroFERJ("Linha do Vasco ilegível")
+
+    monkeypatch.setattr(ferj, "buscar_todos", explode)
+    assert cli.main(["sync"]) == 0
+
+    (aviso,) = ambiente
+    assert "Problema ao consultar a FERJ" in aviso
+    assert "Os jogos do Carioca ficam como estavam" in aviso
+    assert "ferj-2027-taca-guanabara-vasco-da-gama-madureira" in {
+        j.id_jogo for j in storage.carregar_snapshot()
+    }
+
+    monkeypatch.setattr(ferj, "buscar_todos", lambda *a, **kw: [_carioca(fazer_jogo)])
+    cli.main(["sync"])
+    assert "A FERJ voltou a responder" in ambiente[-1]
+    assert "O Carioca volta a ser atualizado" in ambiente[-1]
+
+
+def test_carioca_com_data_em_par_que_passou_nao_vira_jogo_removido(ambiente, monkeypatch, fazer_jogo):
+    """O relógio dos testes está em 28/09/2026; jogo de 20 ou 21/09 já passou."""
+    _com_api(monkeypatch, [])
+    velho = _carioca(fazer_jogo, data="20/09/2026", data_ate="21/09/2026")
+    monkeypatch.setattr(ferj, "buscar_todos", lambda *a, **kw: [velho])
+    cli.main(["sync"])
+
+    monkeypatch.setattr(ferj, "buscar_todos", lambda *a, **kw: [])
+    assert cli.main(["sync"]) == 0
+    assert ambiente == []
+
+
+def test_lembrete_nao_avisa_jogo_com_data_em_par(ambiente, fazer_jogo):
+    """"13 ou 14/01" não é "hoje tem Vasco" em nenhum dos dois dias."""
+    storage.salvar_snapshot([_carioca(fazer_jogo, data=TERCA.strftime("%d/%m/%Y"), data_ate="07/10/2026")])
+    assert cli.main(["lembrete"]) == 0
+    assert ambiente == []
+
+
+def test_lembrete_avisa_jogo_de_hoje_sem_horario(ambiente, fazer_jogo):
+    storage.salvar_snapshot([_carioca(fazer_jogo, data=TERCA.strftime("%d/%m/%Y"), data_ate="")])
+    assert cli.main(["lembrete"]) == 0
+    (mensagem,) = ambiente
+    assert "Hoje tem Vasco" in mensagem
+    assert "horário a definir" in mensagem
+
+
+def test_resumo_inclui_jogo_com_data_em_par(ambiente, monkeypatch, semana_com_jogos, fazer_jogo):
+    """Domingo ou segunda: a semana de 05 a 11/10 tem um dos dias, então entra."""
+    par = _carioca(fazer_jogo, data="11/10/2026", data_ate="12/10/2026")
+    storage.salvar_snapshot(semana_com_jogos + [par])
+    monkeypatch.setattr(cli, "_hoje", lambda: SEGUNDA)
+
+    assert cli.main(["lembrete"]) == 0
+
+    (mensagem,) = ambiente
+    assert "— 3 jogos" in mensagem
+    assert mensagem.index("10/10 (sáb) 16:00") < mensagem.index("11 ou 12/10 (dom ou seg)")

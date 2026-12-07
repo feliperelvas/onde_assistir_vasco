@@ -31,9 +31,12 @@ CAMPEONATOS = {
 # profissionais, então todo jogo de lá recebe esta (ver vascotv.fotmob).
 CATEGORIA_FOTMOB = "fotmob"
 
+# Idem para a tabela da FERJ, que é só da Série A profissional (ver vascotv.ferj).
+CATEGORIA_FERJ = "ferj"
+
 # Allowlist em vez de blocklist: continua correto se o Vasco cair para a Série B.
 #   1 Série A · 2 Série B · 3 Série C · 5 Série D · 4 Profissional (Copa do Brasil)
-CATEGORIAS_PROFISSIONAIS = {"1", "2", "3", "4", "5", CATEGORIA_FOTMOB}
+CATEGORIAS_PROFISSIONAIS = {"1", "2", "3", "4", "5", CATEGORIA_FOTMOB, CATEGORIA_FERJ}
 
 # Categorias que sabidamente NÃO são o time profissional masculino.
 #   55 Feminino · 56 Sub-20 · 62 SUB17 · 97 Sub-15
@@ -79,6 +82,51 @@ FOTMOB_FASES = {
 
 # O guia usa isto no lugar do nome quando ainda não há canal.
 FOTMOB_SEM_CANAL = {"Canal a confirmar"}
+
+# --- FERJ (Campeonato Carioca) ----------------------------------------------
+# A FERJ não tem API: a tabela é um PDF na página de documentos, com endereço
+# novo a cada versão. A página lista todas as edições de todas as competições;
+# o bot pega a "Tabela" da Série A profissional de cada temporada que interessa.
+FERJ_DOCUMENTOS_URL = "https://ferj360.azurewebsites.net/futebolcarioca/documentos.php"
+FERJ_COMPETICAO = "CAMPEONATO ESTADUAL SÉRIE A - PROFISSIONAL"
+# Só baixamos PDF deste domínio (onde a FERJ guarda os uploads).
+FERJ_HOST_PDF = "ferj360.com.br"
+FERJ_PDF_MAXIMO = 20 * 1024 * 1024
+FERJ_CAMPEONATO_ID = "ferj-serie-a"
+FERJ_CAMPEONATO_NOME = "Campeonato Carioca"
+
+# Clubes como devem aparecer na mensagem. O PDF não tem IDs: o time é
+# reconhecido pelo nome, ignorando acento e caixa. Se um clube novo subir e não
+# estiver aqui, os jogos dele contra o Vasco geram aviso de "time não
+# reconhecido" no Telegram — é só acrescentar o nome.
+FERJ_CLUBES = (
+    "Vasco da Gama", "Flamengo", "Fluminense", "Botafogo", "Bangu", "Boavista",
+    "Madureira", "Portuguesa", "Sampaio Corrêa", "Volta Redonda", "Nova Iguaçu",
+    "Americano", "Maricá", "Audax Rio", "Resende", "Cabofriense", "Macaé",
+    "Friburguense", "Olaria", "America", "Duque de Caxias", "Tigres do Brasil",
+    "Serra Macaense", "Petrópolis", "São Cristóvão", "Bonsucesso", "Campos",
+)
+
+# Siglas da coluna TV da tabela (vistas na de 2026). Sigla desconhecida aparece
+# como veio, para não sumir com um canal.
+FERJ_TV = {
+    "TVG": "TV Globo",
+    "GETV": "ge tv",
+    "SPO": "SporTV",
+    "PRE": "Premiere",
+    "REC": "Record",
+    "BAND": "Band",
+    "CAZ": "CazéTV",
+    "Cariocão TV": "Cariocão TV",
+}
+
+# Grafias do PDF (o preliminar é OCR) -> como aparecem na mensagem.
+FERJ_ESTADIOS = {
+    "Maracana": "Maracanã",
+    "Janio Moraes": "Jânio Moraes",
+    "Sao Januario": "São Januário",
+    "Moca Bonita": "Moça Bonita",
+}
 
 # --- API --------------------------------------------------------------------
 API_URL = "https://www.cbf.com.br/api/cbf/onde-assistir/jogos"

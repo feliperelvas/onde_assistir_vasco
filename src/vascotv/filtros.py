@@ -48,8 +48,8 @@ def jogos_do_vasco(jogos: list[Jogo]) -> list[Jogo]:
 
 def ordenar(jogos: list[Jogo]) -> list[Jogo]:
     def chave(jogo: Jogo):
-        inicio = jogo.inicio
+        ordem = jogo.ordem
         # Jogo com data ilegível vai para o fim, sem estourar a ordenação.
-        return (inicio is None, inicio.timestamp() if inicio else 0, jogo.id_jogo)
+        return (ordem is None, ordem.timestamp() if ordem else 0, jogo.id_jogo)
 
     return sorted(jogos, key=chave)

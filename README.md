@@ -1,8 +1,12 @@
 # Onde assistir o Vasco
 
 Bot de Telegram que avisa **onde assistir os jogos do time profissional do Vasco** no Campeonato
-Brasileiro, na Copa do Brasil e na Copa Sul-Americana. Roda sozinho e de graça no GitHub Actions:
-sem servidor e sem banco de dados.
+Brasileiro, na Copa do Brasil, na Copa Sul-Americana e no Campeonato Carioca. Roda sozinho e de
+graça no GitHub Actions: sem servidor e sem banco de dados.
+
+O Carioca vem da tabela oficial da FERJ. Enquanto ela é preliminar, o jogo aparece com os dois
+dias possíveis ("13 ou 14/01, horário a definir"), e o bot avisa quando a data, o horário e a
+transmissão forem definidos.
 
 ## O que o bot faz
 

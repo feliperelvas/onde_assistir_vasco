@@ -1,9 +1,9 @@
-"""Modelo de um jogo, normalizado a partir da resposta da API da CBF."""
+"""Modelo de um jogo, no formato da API da CBF (as outras fontes se vestem assim)."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime, time
 
 from . import config
 
@@ -53,6 +53,9 @@ class Jogo:
     campeonato_nome: str
     categoria_id: str
     categoria_nome: str
+    # Só a FERJ usa: na tabela preliminar a data vem em par ("13-14/Jan", um
+    # dos dois dias). Aí `data` é o primeiro dia e este, o último.
+    data_ate: str = ""
 
     # --- construção ---------------------------------------------------------
     @classmethod
@@ -83,7 +86,7 @@ class Jogo:
         )
 
     def to_dict(self) -> dict:
-        return {
+        dados = {
             "id_jogo": self.id_jogo,
             "data": self.data,
             "hora": self.hora,
@@ -99,6 +102,10 @@ class Jogo:
             "categoria_id": self.categoria_id,
             "categoria_nome": self.categoria_nome,
         }
+        # Só quando existe, para o snapshot dos jogos de sempre não mudar.
+        if self.data_ate:
+            dados["data_ate"] = self.data_ate
+        return dados
 
     @classmethod
     def from_dict(cls, bruto: dict) -> "Jogo":
@@ -119,6 +126,7 @@ class Jogo:
             campeonato_nome=bruto["campeonato_nome"],
             categoria_id=bruto["categoria_id"],
             categoria_nome=bruto["categoria_nome"],
+            data_ate=bruto.get("data_ate", ""),
         )
 
     # --- derivados ----------------------------------------------------------
@@ -134,6 +142,29 @@ class Jogo:
         except ValueError:
             return None
         return ingenuo.replace(tzinfo=config.FUSO)
+
+    @property
+    def dia(self) -> date | None:
+        """Dia do jogo (o primeiro possível, se a data vier em par)."""
+        return _ler_data(self.data)
+
+    @property
+    def dia_ate(self) -> date | None:
+        """Último dia possível; o próprio `dia` quando a data é exata."""
+        return _ler_data(self.data_ate) or self.dia
+
+    @property
+    def data_exata(self) -> bool:
+        return self.dia is not None and not self.data_ate
+
+    @property
+    def ordem(self) -> datetime | None:
+        """Para ordenar: o início, ou a meia-noite do dia se falta o horário."""
+        if self.inicio is not None:
+            return self.inicio
+        if self.dia is not None:
+            return datetime.combine(self.dia, time(0), tzinfo=config.FUSO)
+        return None
 
     @property
     def em_casa(self) -> bool:
@@ -164,12 +195,26 @@ class Jogo:
 
     @property
     def data_hora_curta(self) -> str:
-        """Ex.: '07/10 (qua) 20:30'."""
+        """Ex.: '07/10 (qua) 20:30', '13 ou 14/01 (qua ou qui), horário a definir'."""
         inicio = self.inicio
-        if inicio is None:
+        if inicio is not None:
+            dia = DIAS_SEMANA[inicio.weekday()]
+            return f"{inicio:%d/%m} ({dia}) {inicio:%H:%M}"
+        primeiro = self.dia
+        if primeiro is None:
             return f"{self.data} {self.hora}".strip() or "data a definir"
-        dia = DIAS_SEMANA[inicio.weekday()]
-        return f"{inicio:%d/%m} ({dia}) {inicio:%H:%M}"
+        ultimo = self.dia_ate
+        if ultimo == primeiro:
+            quando = f"{primeiro:%d/%m} ({DIAS_SEMANA[primeiro.weekday()]})"
+        else:
+            datas = (
+                f"{primeiro:%d} ou {ultimo:%d/%m}"
+                if primeiro.month == ultimo.month
+                else f"{primeiro:%d/%m} ou {ultimo:%d/%m}"
+            )
+            semana = f"{DIAS_SEMANA[primeiro.weekday()]} ou {DIAS_SEMANA[ultimo.weekday()]}"
+            quando = f"{datas} ({semana})"
+        return f"{quando} {self.hora}" if self.hora else f"{quando}, horário a definir"
 
     @property
     def local_formatado(self) -> str:
@@ -178,6 +223,13 @@ class Jogo:
     @property
     def onde_assistir(self) -> str:
         return ", ".join(self.transmissoes) if self.transmissoes else "Não informado"
+
+
+def _ler_data(texto: str) -> date | None:
+    try:
+        return datetime.strptime(texto, "%d/%m/%Y").date()
+    except ValueError:
+        return None
 
 
 def formatar_local(local: str) -> str:

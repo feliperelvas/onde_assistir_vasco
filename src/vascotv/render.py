@@ -136,20 +136,34 @@ def mensagens_resumo_semanal(jogos: list[Jogo], segunda: date, domingo: date) ->
     return mensagens
 
 
+# O que cada fonte opcional alimenta: (artigo + fonte, competição na frase).
+FONTES = {
+    "FotMob": ("o FotMob", "a Sul-Americana"),
+    "FERJ": ("a FERJ", "o Carioca"),
+}
+
+
+def _fonte(fonte: str) -> tuple[str, str]:
+    return FONTES.get(fonte, (fonte, f"o que vem de {fonte}"))
+
+
 def mensagem_fonte_com_problema(fonte: str, erro: str) -> str:
+    nome, competicao = _fonte(fonte)
     return "\n".join(
         [
-            f"⚠️ <b>Problema ao consultar o {escape(fonte)}</b>",
+            f"⚠️ <b>Problema ao consultar {escape(nome)}</b>",
             f"<code>{escape(erro[:300])}</code>",
             "",
-            "Os jogos da Sul-Americana ficam como estavam até a fonte voltar; "
-            "Brasileirão e Copa do Brasil seguem normais. Aviso de novo quando voltar.",
+            f"Os jogos d{escape(competicao)} ficam como estavam até a fonte voltar; "
+            "as outras competições seguem normais. Aviso de novo quando voltar.",
         ]
     )
 
 
 def mensagem_fonte_voltou(fonte: str) -> str:
+    nome, competicao = _fonte(fonte)
     return (
-        f"✅ <b>O {escape(fonte)} voltou a responder</b>\n"
-        "A Sul-Americana volta a ser atualizada."
+        f"✅ <b>{escape(nome[0].upper() + nome[1:])} voltou a responder</b>\n"
+        f"{escape(competicao[0].upper() + competicao[1:])} volta a ser atualizad"
+        f"{'a' if competicao.startswith('a ') else 'o'}."
     )

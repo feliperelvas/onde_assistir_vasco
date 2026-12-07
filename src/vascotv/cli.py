@@ -8,9 +8,9 @@ import sys
 from dataclasses import replace
 from datetime import date, datetime, timedelta
 
-from . import cbf, config, fotmob, render, storage, telegram
+from . import cbf, config, ferj, fotmob, render, storage, telegram
 from .diff import comparar
-from .filtros import jogos_do_vasco
+from .filtros import jogos_do_vasco, ordenar
 from .models import Jogo
 
 log = logging.getLogger("vascotv")
@@ -41,6 +41,7 @@ def _resumir(jogos: list[Jogo]) -> None:
 
 
 FONTE_FOTMOB = "FotMob"
+FONTE_FERJ = "FERJ"
 
 
 def _do_fotmob(jogo: Jogo) -> bool:
@@ -78,6 +79,23 @@ def _buscar_fotmob(
     except fotmob.ErroFotMob as erro:
         log.error("FotMob: %s", erro)
         return [jogo for jogo in anterior if _do_fotmob(jogo)], str(erro)
+
+
+def _da_ferj(jogo: Jogo) -> bool:
+    return jogo.id_jogo.startswith("ferj-")
+
+
+def _buscar_ferj(inicio, fim, anterior: list[Jogo]) -> tuple[list[Jogo], str | None]:
+    """Jogos do Carioca e o erro, se houve.
+
+    Como no FotMob, falha aqui não aborta o run: o PDF da FERJ muda de cara de
+    uma versão para outra. Os jogos do Carioca ficam como estavam no snapshot.
+    """
+    try:
+        return ferj.buscar_todos(inicio, fim, hoje=_hoje()), None
+    except ferj.ErroFERJ as erro:
+        log.error("FERJ: %s", erro)
+        return [jogo for jogo in anterior if _da_ferj(jogo)], str(erro)
 
 
 def _rodada_cbf(jogo: Jogo) -> tuple[str, int, str] | None:
@@ -163,9 +181,11 @@ def comando_sync(args: argparse.Namespace) -> int:
     da_cbf = cbf.buscar_todos(inicio, fim)
     anterior = storage.carregar_snapshot()
     do_fotmob, erro_fotmob = _buscar_fotmob(inicio, fim, anterior or [], da_cbf)
+    da_ferj, erro_ferj = _buscar_ferj(inicio, fim, anterior or [])
     unidos, trocas = _unir_fontes(da_cbf, do_fotmob, anterior or [])
-    jogos = jogos_do_vasco(unidos)
+    jogos = jogos_do_vasco(unidos + da_ferj)
     _avisar_fonte(FONTE_FOTMOB, erro_fotmob, args.dry_run)
+    _avisar_fonte(FONTE_FERJ, erro_ferj, args.dry_run)
     if trocas:
         log.info(
             "Passaram do FotMob para a CBF: %s",
@@ -209,11 +229,14 @@ def _hoje() -> date:
 
 
 def _jogos_da_semana(jogos: list[Jogo], hoje: date) -> tuple[list[Jogo], date, date]:
-    """Jogos de segunda a domingo da semana de `hoje`, em ordem cronológica."""
+    """Jogos de segunda a domingo da semana de `hoje`, em ordem cronológica.
+
+    Jogo com data em par ("13 ou 14/01") entra se um dos dias cai na semana.
+    """
     segunda = hoje - timedelta(days=hoje.weekday())
     domingo = segunda + timedelta(days=6)
-    da_semana = [j for j in jogos if j.inicio and segunda <= j.inicio.date() <= domingo]
-    return sorted(da_semana, key=lambda j: j.inicio), segunda, domingo
+    da_semana = [j for j in jogos if j.dia and j.dia <= domingo and j.dia_ate >= segunda]
+    return ordenar(da_semana), segunda, domingo
 
 
 def _resumo_semanal(jogos: list[Jogo], hoje: date, dry_run: bool) -> None:
@@ -246,7 +269,8 @@ def comando_lembrete(args: argparse.Namespace) -> int:
     # Antes do lembrete do dia: a visão da semana vem primeiro no chat.
     _resumo_semanal(jogos, hoje, args.dry_run)
 
-    do_dia = [jogo for jogo in jogos if jogo.inicio and jogo.inicio.date() == hoje]
+    # Só com a data certa: "13 ou 14/01" não vira "hoje tem Vasco" em nenhum dos dois.
+    do_dia = [jogo for jogo in jogos if jogo.data_exata and jogo.dia == hoje]
     if not do_dia:
         log.info("Nenhum jogo do Vasco hoje (%s)", hoje)
         return 0
@@ -296,7 +320,7 @@ def construir_parser() -> argparse.ArgumentParser:
 
     parser = argparse.ArgumentParser(
         prog="vascotv",
-        description="Monitora onde assistir os jogos do Vasco (CBF e FotMob).",
+        description="Monitora onde assistir os jogos do Vasco (CBF, FotMob e FERJ).",
         parents=[comuns],
     )
     sub = parser.add_subparsers(dest="comando", required=True)

@@ -29,7 +29,7 @@ LABELS = {
 
 def _valores(jogo: Jogo) -> dict[str, str]:
     return {
-        "data": jogo.data,
+        "data": f"{jogo.data} ou {jogo.data_ate}" if jogo.data_ate else jogo.data,
         "hora": jogo.hora,
         "local": jogo.local_formatado,
         "transmissoes": jogo.onde_assistir,
@@ -81,9 +81,13 @@ def _futuro(jogo: Jogo, agora: datetime) -> bool:
     Sem isso, todo jogo que envelhece e sai da janela de consulta (hoje − 7 dias)
     seria anunciado como "removido do calendário", e correções em jogos já
     disputados virariam ruído.  Data ilegível conta como futuro: melhor avisar.
+    Sem horário, vale o último dia possível do jogo.
     """
     inicio = jogo.inicio
-    return inicio is None or inicio >= agora
+    if inicio is not None:
+        return inicio >= agora
+    ultimo_dia = jogo.dia_ate
+    return ultimo_dia is None or ultimo_dia >= agora.date()
 
 
 def comparar(antes: list[Jogo], depois: list[Jogo], agora: datetime | None = None) -> list[Evento]:
@@ -118,7 +122,7 @@ def comparar(antes: list[Jogo], depois: list[Jogo], agora: datetime | None = Non
 
 def _ordenar(eventos: list[Evento]) -> list[Evento]:
     def chave(evento: Evento):
-        inicio = evento.jogo.inicio
-        return (inicio is None, inicio.timestamp() if inicio else 0, evento.jogo.id_jogo)
+        ordem = evento.jogo.ordem
+        return (ordem is None, ordem.timestamp() if ordem else 0, evento.jogo.id_jogo)
 
     return sorted(eventos, key=chave)
