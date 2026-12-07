@@ -5,32 +5,6 @@
       "campeonato_nome": "Campeonato Brasileiro",
       "categoria_id": "1",
       "categoria_nome": "Série A",
-      "data": "29/11/2026",
-      "grupo": "GRUPO ÚNICO",
-      "hora": "19:30",
-      "id_jogo": "832256",
-      "local": "ARENA MRV - Belo Horizonte - MG",
-      "mandante": {
-        "id": "62194",
-        "nome": "Atlético Mineiro",
-        "url_escudo": "https://conteudo.cbf.com.br/clubes/62194/escudo.jpg"
-      },
-      "num_jogo": "366",
-      "rodada": "37",
-      "transmissoes": [
-        "Premiere"
-      ],
-      "visitante": {
-        "id": "60646",
-        "nome": "Vasco da Gama Saf",
-        "url_escudo": "https://conteudo.cbf.com.br/clubes/60646/escudo.jpg"
-      }
-    },
-    {
-      "campeonato_id": "42",
-      "campeonato_nome": "Campeonato Brasileiro",
-      "categoria_id": "1",
-      "categoria_nome": "Série A",
       "data": "02/12/2026",
       "grupo": "GRUPO ÚNICO",
       "hora": "21:30",
@@ -50,6 +24,156 @@
         "id": "20018",
         "nome": "Vitória",
         "url_escudo": "https://conteudo.cbf.com.br/clubes/20018/escudo.jpg"
+      }
+    },
+    {
+      "campeonato_id": "ferj-serie-a",
+      "campeonato_nome": "Campeonato Carioca",
+      "categoria_id": "ferj",
+      "categoria_nome": "",
+      "data": "13/01/2027",
+      "data_ate": "14/01/2027",
+      "grupo": "",
+      "hora": "",
+      "id_jogo": "ferj-2027-taca-guanabara-vasco-da-gama-madureira",
+      "local": "São Januário",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "2",
+      "rodada": "Taça Guanabara, 1ª rodada",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ferj-madureira",
+        "nome": "Madureira",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "ferj-serie-a",
+      "campeonato_nome": "Campeonato Carioca",
+      "categoria_id": "ferj",
+      "categoria_nome": "",
+      "data": "16/01/2027",
+      "data_ate": "17/01/2027",
+      "grupo": "",
+      "hora": "",
+      "id_jogo": "ferj-2027-taca-guanabara-boavista-vasco-da-gama",
+      "local": "Elcyr Resende",
+      "mandante": {
+        "id": "ferj-boavista",
+        "nome": "Boavista",
+        "url_escudo": ""
+      },
+      "num_jogo": "8",
+      "rodada": "Taça Guanabara, 2ª rodada",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "ferj-serie-a",
+      "campeonato_nome": "Campeonato Carioca",
+      "categoria_id": "ferj",
+      "categoria_nome": "",
+      "data": "20/01/2027",
+      "data_ate": "21/01/2027",
+      "grupo": "",
+      "hora": "",
+      "id_jogo": "ferj-2027-taca-guanabara-vasco-da-gama-botafogo",
+      "local": "São Januário",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "17",
+      "rodada": "Taça Guanabara, 3ª rodada",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ferj-botafogo",
+        "nome": "Botafogo",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "ferj-serie-a",
+      "campeonato_nome": "Campeonato Carioca",
+      "categoria_id": "ferj",
+      "categoria_nome": "",
+      "data": "23/01/2027",
+      "data_ate": "24/01/2027",
+      "grupo": "",
+      "hora": "",
+      "id_jogo": "ferj-2027-taca-guanabara-fluminense-vasco-da-gama",
+      "local": "Maracanã",
+      "mandante": {
+        "id": "ferj-fluminense",
+        "nome": "Fluminense",
+        "url_escudo": ""
+      },
+      "num_jogo": "19",
+      "rodada": "Taça Guanabara, 4ª rodada",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "ferj-serie-a",
+      "campeonato_nome": "Campeonato Carioca",
+      "categoria_id": "ferj",
+      "categoria_nome": "",
+      "data": "30/01/2027",
+      "data_ate": "31/01/2027",
+      "grupo": "",
+      "hora": "",
+      "id_jogo": "ferj-2027-taca-guanabara-americano-vasco-da-gama",
+      "local": "A definir",
+      "mandante": {
+        "id": "ferj-americano",
+        "nome": "Americano",
+        "url_escudo": ""
+      },
+      "num_jogo": "26",
+      "rodada": "Taça Guanabara, 5ª rodada",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "ferj-serie-a",
+      "campeonato_nome": "Campeonato Carioca",
+      "categoria_id": "ferj",
+      "categoria_nome": "",
+      "data": "06/02/2027",
+      "data_ate": "07/02/2027",
+      "grupo": "",
+      "hora": "",
+      "id_jogo": "ferj-2027-taca-guanabara-vasco-da-gama-portuguesa",
+      "local": "São Januário",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "32",
+      "rodada": "Taça Guanabara, 6ª rodada",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ferj-portuguesa",
+        "nome": "Portuguesa",
+        "url_escudo": ""
       }
     }
   ]
