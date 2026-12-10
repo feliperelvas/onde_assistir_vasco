@@ -1,32 +1,6 @@
 {
   "jogos": [
     {
-      "campeonato_id": "42",
-      "campeonato_nome": "Campeonato Brasileiro",
-      "categoria_id": "1",
-      "categoria_nome": "Série A",
-      "data": "02/12/2026",
-      "grupo": "GRUPO ÚNICO",
-      "hora": "21:30",
-      "id_jogo": "832262",
-      "local": "São Januário - Rio de Janeiro - RJ",
-      "mandante": {
-        "id": "60646",
-        "nome": "Vasco da Gama Saf",
-        "url_escudo": "https://conteudo.cbf.com.br/clubes/60646/escudo.jpg"
-      },
-      "num_jogo": "372",
-      "rodada": "38",
-      "transmissoes": [
-        "Amazon Prime"
-      ],
-      "visitante": {
-        "id": "20018",
-        "nome": "Vitória",
-        "url_escudo": "https://conteudo.cbf.com.br/clubes/20018/escudo.jpg"
-      }
-    },
-    {
       "campeonato_id": "ferj-serie-a",
       "campeonato_nome": "Campeonato Carioca",
       "categoria_id": "ferj",
