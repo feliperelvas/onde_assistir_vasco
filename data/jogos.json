@@ -101,6 +101,30 @@
       }
     },
     {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "27/01/2027",
+      "grupo": "",
+      "hora": "17:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-corinthians",
+      "local": "",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-corinthians",
+        "nome": "Corinthians",
+        "url_escudo": ""
+      }
+    },
+    {
       "campeonato_id": "ferj-serie-a",
       "campeonato_nome": "Campeonato Carioca",
       "categoria_id": "ferj",
