@@ -150,6 +150,30 @@
       }
     },
     {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "03/02/2027",
+      "grupo": "",
+      "hora": "17:00",
+      "id_jogo": "ninjas-brasileirao-2027-coritiba-vasco-da-gama",
+      "local": "Couto Pereira - Curitiba",
+      "mandante": {
+        "id": "ninjas:soccer-coritiba",
+        "nome": "Coritiba",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
       "campeonato_id": "ferj-serie-a",
       "campeonato_nome": "Campeonato Carioca",
       "categoria_id": "ferj",
@@ -171,6 +195,654 @@
       "visitante": {
         "id": "ferj-portuguesa",
         "nome": "Portuguesa",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "10/02/2027",
+      "grupo": "",
+      "hora": "17:00",
+      "id_jogo": "ninjas-brasileirao-2027-palmeiras-vasco-da-gama",
+      "local": "Allianz Parque - Sao Paulo",
+      "mandante": {
+        "id": "ninjas:soccer-palmeiras",
+        "nome": "Palmeiras",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "17/02/2027",
+      "grupo": "",
+      "hora": "17:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-novorizontino",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-novorizontino",
+        "nome": "Novorizontino",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "10/03/2027",
+      "grupo": "",
+      "hora": "17:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-flamengo",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-flamengo",
+        "nome": "Flamengo",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "13/03/2027",
+      "grupo": "",
+      "hora": "17:00",
+      "id_jogo": "ninjas-brasileirao-2027-vila-nova-vasco-da-gama",
+      "local": "Estádio Onésio Brasileiro Alvarenga - Goiãnia",
+      "mandante": {
+        "id": "ninjas:soccer-vila-nova",
+        "nome": "Vila Nova",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "20/03/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-athletico-paranaense",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-athletico-paranaense",
+        "nome": "Athletico Paranaense",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "31/03/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-cruzeiro-vasco-da-gama",
+      "local": "Estadio Mineirão - Belo Horizonte",
+      "mandante": {
+        "id": "ninjas:soccer-cruzeiro",
+        "nome": "Cruzeiro",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "03/04/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-gremio",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-gremio",
+        "nome": "Grêmio",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "10/04/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vitoria-vasco-da-gama",
+      "local": "Estadio Manoel Barradas - Salvador",
+      "mandante": {
+        "id": "ninjas:soccer-vitoria",
+        "nome": "Vitória",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "17/04/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-atletico-mg",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-atletico-mg",
+        "nome": "Atlético Mineiro",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "24/04/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-sao-paulo-vasco-da-gama",
+      "local": "Estádio Cícero Pompeu de Toledo - Sao Paulo",
+      "mandante": {
+        "id": "ninjas:soccer-sao-paulo",
+        "nome": "São Paulo",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "01/05/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-red-bull-bragantino",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-red-bull-bragantino",
+        "nome": "Red Bull Bragantino",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "08/05/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-fluminense-vasco-da-gama",
+      "local": "Estadio do Maracana - Rio de Janeiro",
+      "mandante": {
+        "id": "ninjas:soccer-fluminense",
+        "nome": "Fluminense",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "15/05/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-bahia",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-bahia",
+        "nome": "Bahia",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "22/05/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-mirassol-vasco-da-gama",
+      "local": "Estadio Municipal José Maria de Campos Maia - Mirassol",
+      "mandante": {
+        "id": "ninjas:soccer-mirassol",
+        "nome": "Mirassol",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "29/05/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-fortaleza",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-fortaleza",
+        "nome": "Fortaleza",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "05/06/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-juventude-vasco-da-gama",
+      "local": "Alfredo Jaconi - Caxias do Sul",
+      "mandante": {
+        "id": "ninjas:soccer-juventude",
+        "nome": "Juventude",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "16/06/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-santos",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-santos",
+        "nome": "Santos",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "28/07/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-corinthians-vasco-da-gama",
+      "local": "Neo Química Arena - Sao Paulo",
+      "mandante": {
+        "id": "ninjas:soccer-corinthians",
+        "nome": "Corinthians",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "31/07/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-coritiba",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-coritiba",
+        "nome": "Coritiba",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "04/08/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-palmeiras",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-palmeiras",
+        "nome": "Palmeiras",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "07/08/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-novorizontino-vasco-da-gama",
+      "local": "Estádio Dr. Jorge Ismael de Biasi - Novo Horizonte",
+      "mandante": {
+        "id": "ninjas:soccer-novorizontino",
+        "nome": "Novorizontino",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "14/08/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-flamengo-vasco-da-gama",
+      "local": "Estadio do Maracana - Rio de Janeiro",
+      "mandante": {
+        "id": "ninjas:soccer-flamengo",
+        "nome": "Flamengo",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "25/08/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-vila-nova",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-vila-nova",
+        "nome": "Vila Nova",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "01/09/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-athletico-paranaense-vasco-da-gama",
+      "local": "Arena da Baixada - Curitiba",
+      "mandante": {
+        "id": "ninjas:soccer-athletico-paranaense",
+        "nome": "Athletico Paranaense",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "04/09/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-cruzeiro",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-cruzeiro",
+        "nome": "Cruzeiro",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "11/09/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-gremio-vasco-da-gama",
+      "local": "Arena do Grêmio - Porto Alegre",
+      "mandante": {
+        "id": "ninjas:soccer-gremio",
+        "nome": "Grêmio",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      }
+    },
+    {
+      "campeonato_id": "42",
+      "campeonato_nome": "Campeonato Brasileiro",
+      "categoria_id": "1",
+      "categoria_nome": "Série A",
+      "data": "18/09/2027",
+      "grupo": "",
+      "hora": "15:00",
+      "id_jogo": "ninjas-brasileirao-2027-vasco-da-gama-vitoria",
+      "local": "Estádio São Januário - Rio de Janeiro",
+      "mandante": {
+        "id": "60646",
+        "nome": "Vasco da Gama",
+        "url_escudo": ""
+      },
+      "num_jogo": "",
+      "rodada": "",
+      "transmissoes": [],
+      "visitante": {
+        "id": "ninjas:soccer-vitoria",
+        "nome": "Vitória",
         "url_escudo": ""
       }
     }
